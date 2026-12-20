@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scribe: check your research data before you analyse it</title>
+<meta name="description" content="Scribe finds problems in research datasets, explains them, and builds cleaned copies and R scripts without touching your originals. Runs on your own computer.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap">
+<header class="top"><a class="brand" href="#top"><img src="favicon.svg" alt="">Scribe</a><nav><a href="#demo">Demo</a><a href="#run">Run it</a><a href="https://github.com/Soksan0/scribe-client-test">GitHub</a></nav></header>
+<main id="top">
+<div class="hero"><div>
+<h1>Find what's wrong with your data before it finds you.</h1>
+<p class="lead">Scribe checks a research dataset, shows the evidence for every problem, and lets you decide what to fix. Your original file is never changed.</p>
+<p><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#run">Run it on your computer</a></p></div>
+<div class="sample" aria-label="Example dataset with problems highlighted"><p>Sample data, problems highlighted</p>
+<div>participant_id,status,occupation,age</div><div>P001,Active,Teacher<span class="bad">··</span>,30</div><div>P002,active,Nurse,<span class="bad">forty</span></div><div><span class="bad">P002,active,Nurse,forty</span></div><div>P004,Inactive,Researcher,<span class="bad">nan</span></div><div>P005,Active,Analyst,<span class="bad">121</span></div></div></div>
+
+<section><h2>What it does</h2><div class="grid">
+<div><h3>Finds the problems</h3><p>Duplicates, missing-value tokens, odd categories, wrong types and dates, impossible values, outliers and cross-file mismatches.</p></div>
+<div><h3>Shows its evidence</h3><p>Every finding names the file, column and row, and explains why it matters.</p></div>
+<div><h3>You stay in charge</h3><p>Accept, edit or reject each proposed fix. Unclear cases are never changed on their own.</p></div>
+<div><h3>Reproducible output</h3><p>Get a cleaned copy in the same format, a matching R script, an audit record and a hash manifest.</p></div>
+<div><h3>Private by default</h3><p>Everything stays on your computer. The optional Gemini assistant is off unless you set it up and consent each time.</p></div>
+<div><h3>Six file formats</h3><p>CSV, TSV, Excel, SPSS, Stata and R data files.</p></div></div></section>
+
+<section id="demo"><h2>Try a review</h2><p class="lead">A small sample file with seven seeded problems. This page is a demo with built-in sample data; no file is uploaded or changed.</p>
+<div class="demo"><span class="badge">Demo only · runs in your browser</span>
+<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="meterbar" style="width:0"></span></div><div id="meterlabel"></div>
+<div id="findings"></div><p id="summary" aria-live="polite"></p><button class="btn ghost" id="reset" style="margin-left:0">Start over</button></div></section>
+
+<section id="run"><h2>Run the real thing</h2>
+<p class="lead">GitHub Pages can only show a demo, so the full app runs on your own computer. You need Python 3.11+ and Node.js 22+.</p>
+<h3>Windows</h3><ol class="steps"><li>Install Python and Node.js, then reopen PowerShell.</li><li>Download or clone the repository.</li><li>Double-click <code>Start-Scribe-Windows.bat</code>.</li><li>Open the address it prints, usually <code>http://localhost:3000</code>.</li></ol>
+<h3>macOS</h3><pre>python3 -m venv .venv
+.venv/bin/pip install -e '.[dev]'
+npm ci
+python3 scripts/start_scribe.py</pre>
+<p><a href="https://github.com/Soksan0/scribe-client-test/blob/main/WINDOWS_CLIENT_GUIDE.md">Full Windows guide</a> · <a href="https://github.com/Soksan0/scribe-client-test">Source code</a></p></section>
+
+<section><h2>What it checks</h2><ul class="checks"><li>Duplicate identifiers, rows and columns</li><li>Near-duplicates after normalising</li><li>Missing tokens such as "nan"</li><li>Malformed rows and stray whitespace</li><li>Inconsistent categories</li><li>Type and date problems</li><li>Number words in numeric columns</li><li>Impossible values and outliers</li><li>Range and scale rules</li><li>Cross-column and cross-file checks</li></ul></section>
+</main>
+<footer>Scribe is a dataset-cleaning tool in testing. It does not review manuscripts or run statistics.</footer>
+</div><script src="demo.js"></script></body></html>
