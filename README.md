@@ -1,65 +1,37 @@
 # Scribe
 
-Scribe is a privacy-first research dataset quality-assurance application. It profiles datasets, presents evidence-backed findings for review, and creates cleaned copies and reproducible R scripts without changing original uploads.
+Scribe checks a research dataset for data-quality problems before analysis. It shows the evidence for every problem, lets you accept, edit or reject each proposed fix, and writes a cleaned copy. **Your original file is never changed.**
 
-## Current working capabilities
+**Demo (sample data, runs in your browser): <https://soksan0.github.io/scribe-client-test/>**
 
-- Local projects and immutable uploaded originals with SHA-256 fingerprints
-- Stable internal row identities so corrections remain attached to the approved records after row deletion
-- Recoverable project Trash, restoration, and exact-name-confirmed permanent deletion
-- CSV, TSV, XLSX, SPSS SAV, Stata DTA, and tabular RDS ingestion
-- Column profiling and candidate identifier detection
-- Duplicate identifier/row/column, normalized near-duplicate, `nan`/missing token, malformed row, whitespace, category, type/date, number-word, impossible value, outlier, range, scale, cross-column, and confirmed cross-file findings
-- Suggestion-first rule setup with one-click confirmation of high-confidence identifier and type rules
-- A 17-section clean-data checklist included in backend-derived readiness
-- High-confidence deterministic corrections only; ambiguous findings remain review-only
-- Accept, edit, reject, guarded batch review, and reversible decisions in the Guided Review interface
-- Immediate reviewed-version rebuilds from immutable originals and active accepted transformations
-- Same-format reviewed copies for all six supported formats
-- R cleaning scripts generated from the same transformation records as Python exports
-- Downloadable ZIP and individual cleaned files, R scripts, decision/audit records, findings report, readiness report, and hash manifest
-- Local SQLite project state; no authentication or cloud storage, with Gemini disabled unless explicitly configured
+![Scribe's review screen listing seeded problems with Accept and Reject buttons](docs/demo.png)
 
-## Optional Gemini assistant
+## Why it exists
 
-Core profiling and cleaning remain local. Gemini is optional and is used only for custom requests that deterministic checks cannot express. It can create pending, evidence-linked proposals but cannot accept or apply them.
+I built it for a doctoral researcher whose Qualtrics survey exports had missing-value codes, duplicate participant IDs and invalid responses. They needed to fix them without silently altering the data, and to be able to show what changed.
 
-Set the key only in the backend environment before starting Scribe:
+## What it does
 
-Copy `.env.example` to `.env`, then add the key locally:
+- Reads CSV, TSV, Excel, SPSS, Stata and R data files and profiles every column.
+- Finds duplicate IDs and rows, missing-value tokens (`-1`, `nan`), odd categories, wrong types and dates, impossible values, outliers and cross-file mismatches.
+- Gives each finding its file, column, row and reason. Only exact, reproducible fixes are proposed. Unclear cases stay review-only.
+- Rebuilds a reviewed copy from the untouched original plus the fixes you accepted, so every decision can be undone.
+- Exports the cleaned file, a decision log, a hash manifest, and an R script of the accepted changes.
 
-```dotenv
-GEMINI_API_KEY=your-restricted-key
-GEMINI_MODEL=gemini-3.6-flash
-```
+## Decisions I made
 
-The launcher reads `.env` and `.env.local` automatically. Restart Scribe after changing either file:
+- No hidden or automatic changes to research data.
+- Everything runs locally. No accounts, no cloud storage.
+- Gemini is optional and off by default. It can only propose fixes, never apply them, and each request needs in-app consent before sample rows are sent.
+- Deliberately not included: statistics, manuscript review, OCR.
 
-```bash
-python3 scripts/start_scribe.py
-```
+## How I used AI agents
 
-The key is never stored in the browser, SQLite, exports, or source code. Each Gemini request also requires explicit in-app consent because dataset profiles and up to 25 selected sample rows are sent to Google. Use a Gemini-restricted key and review Google's current retention and usage terms before sending sensitive research data.
+Built with AI coding agents (Claude and Codex) under my direction. The review-first rules above are product decisions I set. The backend has automated tests and the browser flow has scripted journeys.
 
-## Run locally
+## Run it
 
-Requirements: Python 3.11 or newer, Node.js 22.13 or newer, and npm.
-
-### Windows quick start for testers
-
-If you are testing Scribe on Windows, read `WINDOWS_CLIENT_GUIDE.md` first.
-
-The shortest path is:
-
-1. Install Python 3.11+ from <https://www.python.org/downloads/>.
-2. Install Node.js 22+ from <https://nodejs.org/>.
-3. Download or clone this repository.
-4. Double-click `Start-Scribe-Windows.bat`.
-5. Open the local address printed by the starter, usually `http://localhost:3000`.
-
-Keep the starter window open while testing. Upload by choosing a supported file or dragging it onto the Files screen. Scribe runs on your own computer, and uploaded datasets stay local in `.scribe_data/`, which is ignored by Git.
-
-### macOS
+Needs Python 3.11+ and Node.js 22+.
 
 ```bash
 python3 -m venv .venv
@@ -68,37 +40,10 @@ npm ci
 python3 scripts/start_scribe.py
 ```
 
-### Windows PowerShell
+On Windows, double-click `Start-Scribe-Windows.bat`. Full steps: [`docs/TESTING.md`](docs/TESTING.md). Optional Gemini: put `GEMINI_API_KEY=...` in a `.env` file in the project folder.
 
-```powershell
-py -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-npm ci
-.venv\Scripts\python scripts\start_scribe.py
-```
+## Known limits
 
-The launcher prints and opens the exact local address it selected. It reuses a healthy Scribe instance and chooses new loopback ports when the defaults are occupied.
-
-## Verification
-
-```bash
-.venv/bin/pytest
-npm run lint
-npm run build
-```
-
-The repeatable live-browser journey is in `tests/browser-journey.mjs`. It accepts `SCRIBE_UI_URL`, `SCRIBE_CHROME_PATH`, and optionally `SCRIBE_PLAYWRIGHT_MODULE` when Playwright is supplied by a shared local runtime.
-
-The benchmark suite includes 10,000-row, hundreds-of-column validation. Format fixtures verify that original files remain unchanged and that supported output data and workbook sheets survive reviewed exports.
-
-## Privacy and data layout
-
-Runtime project data is stored under `.scribe_data/` unless `SCRIBE_DATA_DIR` is set. Each project has separate immutable `originals/` and generated `exports/` areas. `.scribe_data/` is ignored by source control.
-
-Scribe does not execute spreadsheet macros, formulas, uploaded scripts, or serialized code. Excel formulas are flagged and are never rewritten automatically.
-
-## Current boundaries
-
-Scribe's MVP is a dataset-cleaning tool. Document review, methodological QA, citation checking, manuscript review, OCR, transcription, authentication, subscriptions, and cloud infrastructure are intentionally excluded.
-
-Range rules, scale rules, missing-value code mappings, and cross-file relationships require confirmation before they can produce accepted transformations. Advanced Excel objects and format-specific metadata are preserved where the open-source libraries safely support them; any known limitation must be shown before export.
+- Testing build, not a finished product. There is no login and no hosted version.
+- The R script and the "verified" export (which reruns the script in R and compares the result) need R installed and have had less testing than the rest.
+- Range, scale and missing-code rules need your confirmation before they change anything.
