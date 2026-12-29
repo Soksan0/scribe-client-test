@@ -1,0 +1,45 @@
+ResponseId,participant_id,age,gender,condition,Q1,Q2,Q3,Q4,Q5,consent,start_date
+Response ID,Participant ID,What is your age?,What is your gender?,Assigned condition,I felt calm today.,I slept well last night.,I felt connected to others.,I could focus on my work.,I felt hopeful about the week.,Do you agree to take part?,Start date
+"{""ImportId"":""_recordId""}","{""ImportId"":""QID1_TEXT""}","{""ImportId"":""QID2_TEXT""}","{""ImportId"":""QID3""}","{""ImportId"":""QID4""}","{""ImportId"":""QID5_1""}","{""ImportId"":""QID5_2""}","{""ImportId"":""QID5_3""}","{""ImportId"":""QID5_4""}","{""ImportId"":""QID5_5""}","{""ImportId"":""QID6""}","{""ImportId"":""startDate""}"
+R_gxLd6GncfBAepfJ,P001,46,Female,Control,2,4,1,1,5,Yes,2025-03-04
+R_KLzdocJ2isAjIhK,P002,-1,Female,Treatment,5,1,2,5,1,Yes,2025-03-05
+R_xgJTeKdNnFRIBXu,P003,forty,Non-binary,Control,2,1,5,5,2,Yes,2025-03-06
+R_SXpfKtHF4vUCsMe,P004,212,Non-binary,Treatment,4,3,3,2,2,Yes,2025-03-07
+R_Ac9QeWJKY40uvSw,P005,N/A,Non-binary,Control,4,2,3,2,4,Yes,2025-03-08
+R_ESQedUStPKR0CsT,P006,43,Male,Treatment,5,4,99,1,3,Yes,2025-03-09
+R_hFdnXsiVpzz63Ff,P007,29,Female,Control,6,4,3,2,5,Yes,2025-03-10
+R_3JrTAwR4y9ojflj,P008,33,Male,Treatment,4,5,3,0,4,Yes,2025-03-11
+R_sajAIxNKu8iS2G8,P009,58,Male,Control,1,nan,5,2,3,Yes,2025-03-12
+R_zgEOzdmenCkhvMd,P010,25,female,Treatment,4,5,4,4,4,Yes,2025-03-13
+R_Nbe3nNyjOq9wMxE,P011,26,F,Control,5,2,5,1,3,Yes,2025-03-14
+R_fjgVvVqE1SkHbn8,P012,52,Male ,Treatment,4,4,4,4,3,Yes,2025-03-15
+R_P3fS2qHx6kwXoII,P013,51,Female,treatment,2,5,1,5,3,Yes,2025-03-16
+R_VZomHFwUbbYrEqm,P014,63,Female,Treatment,2,5,2,2,-1,Yes,2025-03-17
+R_ogoEmvnEN5N1aE6,P015,60,Non-binary,Control,3,4,3,3,1,yes,2025-03-18
+R_4lBYOvfZ8UzDzV8,P016,24,Female,Treatment,1,1,4,2,4,Yes,2025/03/14
+R_5DZPjN0MEQ7wjJJ,P017,27,Male,Control,2,2,1,2,5,Yes,2025-03-20
+R_3m03nbqnsGpWLuq,P018,53,Female,Treatment,1,1,5,2,4,Yes,14/03/2025
+R_05HA064GiIjHGb3,P019,47,Male,Control,2,1,3,4,5,Yes,03/04/2025
+R_ENUhJduRHHJEYXg,P020,54,Male,Treatment,5,1,2,2,2,Yes,2025-02-30
+R_GCJbW56eCuNGMGm,P021,twenty-seven,Female,Control,2,2,3,1,1,Yes,2025-03-24
+R_8pSH4487q7J58m1,P022,47,M,Treatment,4,5,5,4,5,Yes,2025-03-25
+R_eQpBenQtYh5Xj8T,P023,60,Male,Control,4,3 ,4,4,3,Yes,2025-03-26
+R_V8gz4FkQ1okTBGz,P024,abc,Female,Treatment,2,3,2,4,2,Yes,2025-03-27
+R_bvJDCTbyvHNsG9e,P025,26,Male,Control,2,3,3,1,3,Yes,not recorded
+R_5XlrWi0B26R08qz,P026,28,Male, Control,1,1,3,3,1,Yes,2025-03-04
+R_rdZSlB5er8bOfZq,P027,24,Non-binary,Control,5,5,4,3,1,Yes,2025-03-05
+R_avJA76rNicHTp8h,P028,29,Non-binary,Treatment,2,1,3,1,4,Yes,2025-03-06
+R_rdZSlB5er8bOfZq,P027,24,Non-binary,Control,5,5,4,3,1,Yes,2025-03-05
+R_HWnsCGRlrwZbqca,P029,20,Female,Control,1,2,2,3,3,Yes,2025-03-07
+R_7CgQ0PBQFI14zGt,P030,63,Non-binary,Treatment,5,2,5,4,2,Yes,2025-03-08
+R_LfjVHq8xiM0OGr4,P017,28,Male,Control,2,2,1,2,5,Yes,2025-03-20
+R_wd1iaeOV4qBkdfQ,P031,43,Male,Control,2,3,2,2,4,Yes,2025-03-09
+R_DlkrCaqx9vJupc9,P032,38,Non-binary,Treatment,3,5,2,3,1,Yes,2025-03-10
+R_fErGPmpGXafq0fj,P033,44,Male,Control,3,2,1,3,4,Yes,2025-03-11
+R_OofL9H2WjQ5TY4M,P034,43,Non-binary,Treatment,1,4,1,3,3,Yes,2025-03-12
+R_c01T5GOBUSZGi6H,P035,51,Female,Control,4,2,3,5,2,Yes,2025-03-13
+R_ciOx9gy1CJdObOI,P036,62,Non-binary,Treatment,1,5,2,1,1,Yes,2025-03-14
+R_V7G5IfQHeVVEqZe,P037,35,Male,Control,4,3,1,4,1,Yes,2025-03-15
+R_eE6RsXcNOPmeMjv,P038,35,Male,Treatment,2,2,4,4,4,Yes,2025-03-16
+R_dFrRgSnRFsTHsDD,P039,48,Female,Control,5,5,2,1,4,Yes,2025-03-17
+R_bsDe0G9Cryn687n,P040,23,Female,Treatment,5,2,3,1,4,Yes,2025-03-18

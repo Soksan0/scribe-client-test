@@ -1,41 +1,139 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scribe: check your research data before you analyse it</title>
-<meta name="description" content="Scribe finds problems in research datasets, explains them, and builds cleaned copies and R scripts without touching your originals. Runs on your own computer.">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"></head>
-<body><div class="wrap">
-<header class="top"><a class="brand" href="#top"><img src="favicon.svg" alt="">Scribe</a><nav><a href="#demo">Demo</a><a href="#run">Run it</a><a href="https://github.com/Soksan0/scribe-client-test">GitHub</a></nav></header>
-<main id="top">
-<div class="hero"><div>
-<h1>Find what's wrong with your data before it finds you.</h1>
-<p class="lead">Scribe checks a research dataset, shows the evidence for every problem, and lets you decide what to fix. Your original file is never changed.</p>
-<p><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#run">Run it on your computer</a></p></div>
-<div class="sample" aria-label="Example dataset with problems highlighted"><p>Sample data, problems highlighted</p>
-<div>participant_id,status,occupation,age</div><div>P001,Active,Teacher<span class="bad">··</span>,30</div><div>P002,active,Nurse,<span class="bad">forty</span></div><div><span class="bad">P002,active,Nurse,forty</span></div><div>P004,Inactive,Researcher,<span class="bad">nan</span></div><div>P005,Active,Analyst,<span class="bad">121</span></div></div></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribe: clean your survey data and keep a record of every change</title>
+<meta name="description" content="Scribe checks a survey export for missing-value codes, duplicate participants, out-of-range answers and messy labels. You approve each fix. Runs in your browser; your file is never uploaded.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#step-load">Skip to the tool</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26">Scribe</a>
+    <nav aria-label="Site">
+      <a href="#about">Why I built this</a>
+      <a href="https://github.com/Soksan0/scribe-client-test">Source code</a>
+    </nav>
+  </div>
+</header>
 
-<section><h2>What it does</h2><div class="grid">
-<div><h3>Finds the problems</h3><p>Duplicates, missing-value tokens, odd categories, wrong types and dates, impossible values, outliers and cross-file mismatches.</p></div>
-<div><h3>Shows its evidence</h3><p>Every finding names the file, column and row, and explains why it matters.</p></div>
-<div><h3>You stay in charge</h3><p>Accept, edit or reject each proposed fix. Unclear cases are never changed on their own.</p></div>
-<div><h3>Reproducible output</h3><p>Get a cleaned copy in the same format, a matching R script, an audit record and a hash manifest.</p></div>
-<div><h3>Private by default</h3><p>Everything stays on your computer. The optional Gemini assistant is off unless you set it up and consent each time.</p></div>
-<div><h3>Six file formats</h3><p>CSV, TSV, Excel, SPSS, Stata and R data files.</p></div></div></section>
+<main id="main">
+  <div class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Clean your survey data and keep a record of every change.</h1>
+      <p class="lead">Scribe checks a spreadsheet for the problems survey exports usually have. It explains each one and you decide what to fix. Your original file is never changed.</p>
+      <p class="privacy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>Your file stays in this browser. Nothing is uploaded.</p>
+    </section>
 
-<section id="demo"><h2>Try a review</h2><p class="lead">A small sample file with seven seeded problems. This page is a demo with built-in sample data; no file is uploaded or changed.</p>
-<div class="demo"><span class="badge">Demo only · runs in your browser</span>
-<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span id="meterbar" style="width:0"></span></div><div id="meterlabel"></div>
-<div id="findings"></div><p id="summary" aria-live="polite"></p><button class="btn ghost" id="reset" style="margin-left:0">Start over</button></div></section>
+    <ol class="progress" aria-label="Steps">
+      <li id="nav-load" aria-current="step"><span aria-hidden="true">1</span>Load your file</li>
+      <li id="nav-review"><span aria-hidden="true">2</span>Review</li>
+      <li id="nav-download"><span aria-hidden="true">3</span>Download</li>
+    </ol>
 
-<section id="run"><h2>Run the real thing</h2>
-<p class="lead">GitHub Pages can only show a demo, so the full app runs on your own computer. You need Python 3.11+ and Node.js 22+.</p>
-<h3>Windows</h3><ol class="steps"><li>Install Python and Node.js, then reopen PowerShell.</li><li>Download or clone the repository.</li><li>Double-click <code>Start-Scribe-Windows.bat</code>.</li><li>Open the address it prints, usually <code>http://localhost:3000</code>.</li></ol>
-<h3>macOS</h3><pre>python3 -m venv .venv
-.venv/bin/pip install -e '.[dev]'
-npm ci
-python3 scripts/start_scribe.py</pre>
-<p><a href="https://github.com/Soksan0/scribe-client-test/blob/main/docs/TESTING.md">Full setup and testing guide</a> · <a href="https://github.com/Soksan0/scribe-client-test">Source code</a></p></section>
+    <section id="step-load" class="card" aria-labelledby="load-title" tabindex="-1">
+      <h2 id="load-title"><span class="num" aria-hidden="true">1</span>Load your file</h2>
+      <div id="dropzone" class="dropzone">
+        <p class="drop-main">Drop a CSV or TSV file here</p>
+        <p class="drop-or">or</p>
+        <div class="row-buttons center">
+          <button type="button" class="btn" id="choose">Choose a file</button>
+          <button type="button" class="btn secondary" id="sample">Try with sample data</button>
+        </div>
+        <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" class="visually-hidden" tabindex="-1" aria-hidden="true">
+        <p class="hint">The sample is a made-up Qualtrics export with 42 responses and the usual problems. You can <a href="sample-survey.csv" download>download the sample file</a> to look at it first.</p>
+      </div>
+      <p id="load-status" class="status" role="status" aria-live="polite"></p>
 
-<section><h2>What it checks</h2><ul class="checks"><li>Duplicate identifiers, rows and columns</li><li>Near-duplicates after normalising</li><li>Missing tokens such as "nan"</li><li>Malformed rows and stray whitespace</li><li>Inconsistent categories</li><li>Type and date problems</li><li>Number words in numeric columns</li><li>Impossible values and outliers</li><li>Range and scale rules</li><li>Cross-column and cross-file checks</li></ul></section>
+      <div id="loaded" hidden>
+        <div class="file-line">
+          <p id="file-summary"></p>
+          <button type="button" class="btn link" id="reset">Load a different file</button>
+        </div>
+        <details id="settings" class="settings">
+          <summary>Columns and check settings</summary>
+          <div class="settings-body">
+            <p>Scribe guessed these from your data. Change anything that looks wrong and the checks run again. Decisions you've already made are kept.</p>
+            <div class="field-row">
+              <label for="id-column">Participant ID column</label>
+              <select id="id-column"></select>
+            </div>
+            <div class="field-row">
+              <label for="codes">Numbers that mean "no answer"</label>
+              <input id="codes" type="text" aria-describedby="codes-help">
+              <p id="codes-help" class="help">Separate them with commas. They only count as missing when they fall outside a column's allowed range.</p>
+            </div>
+            <div class="table-scroll">
+              <table class="profile">
+                <caption class="visually-hidden">Columns in your file</caption>
+                <thead><tr><th scope="col">Column</th><th scope="col">Looks like</th><th scope="col">Missing</th><th scope="col">Allowed range</th></tr></thead>
+                <tbody id="profile-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="step-review" class="card" aria-labelledby="review-title" hidden>
+      <h2 id="review-title"><span class="num" aria-hidden="true">2</span>Review what Scribe found</h2>
+      <p id="review-summary" class="summary"></p>
+      <p id="review-progress" class="status" role="status" aria-live="polite"></p>
+      <div id="groups"></div>
+    </section>
+
+    <section id="step-download" class="card" aria-labelledby="download-title" hidden>
+      <h2 id="download-title"><span class="num" aria-hidden="true">3</span>Download your cleaned copy</h2>
+      <p id="download-summary" class="summary"></p>
+      <div class="row-buttons">
+        <button type="button" class="btn" id="dl-clean">Download cleaned file</button>
+        <button type="button" class="btn secondary" id="dl-log">Download change log</button>
+        <button type="button" class="btn secondary" id="dl-r">Download R script</button>
+      </div>
+      <p class="hint">The change log lists every finding with its row, column, old value, new value and your decision. The R script rebuilds the same cleaned file from your original, so someone else can check the work.</p>
+      <h3 class="preview-title">Preview of the cleaned file</h3>
+      <p class="hint" id="preview-note"></p>
+      <div class="table-scroll preview-scroll" tabindex="0" role="region" aria-label="Preview of the cleaned file">
+        <table class="preview" id="preview"></table>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Why I built this</h2>
+      <p>I built Scribe for a doctoral researcher in psychology. Their Qualtrics exports had -1 for skipped questions, the same participant entered twice, and answers outside the scale. Fixing this by hand was slow, and afterwards it was hard to show what had changed.</p>
+      <p>So Scribe follows three rules:</p>
+      <ul class="rules">
+        <li>Nothing changes unless you accept it.</li>
+        <li>Your original file is never touched. You get a separate cleaned copy.</li>
+        <li>Every finding is written down with its row, column and reason, and what you decided.</li>
+      </ul>
+      <h3>What it checks</h3>
+      <ul class="checks">
+        <li>Extra Qualtrics header rows</li>
+        <li>Rows that appear twice</li>
+        <li>The same participant ID more than once</li>
+        <li>Codes like -1, 99 and "N/A" that mean no answer</li>
+        <li>Extra spaces</li>
+        <li>One answer written with different capitals or as a short form</li>
+        <li>Words or other text in number columns</li>
+        <li>Answers outside the allowed range</li>
+        <li>Dates that are impossible, unclear or written differently</li>
+      </ul>
+      <h3>This page and the full app</h3>
+      <p>This page runs the checks in your browser and reads CSV and TSV files. The <a href="https://github.com/Soksan0/scribe-client-test">full app</a> runs on your own computer. It also reads Excel, SPSS, Stata and R files, checks several files against each other, and adds a hash manifest so you can prove which file you started from.</p>
+      <p class="note">I built Scribe with AI coding tools (Claude and Codex) working under my direction. The review-first rules are my decisions.</p>
+    </section>
+  </div>
 </main>
-<footer>Scribe is a dataset-cleaning tool in testing. It does not review manuscripts or run statistics.</footer>
-</div><script src="demo.js"></script></body></html>
+
+<footer>
+  <div class="wrap">
+    <p>Scribe is a data-cleaning tool. It does not run statistics or check your analysis.</p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
