@@ -69,9 +69,9 @@ The full app also has an optional Gemini assistant. It is off by default, can on
 - The R script has been checked by reading it, not yet by running it in R against every kind of file.
 - Scribe cleans data. It doesn't run statistics or review your analysis.
 
-## How it was built
+## Background
 
-I built Scribe with AI coding agents (Claude and Codex) working under my direction. The review-first rules above are my product decisions.
+I designed Scribe for a doctoral researcher and set the review-first rules above, and I used AI coding tools to help write the code.
 
 ---
 
